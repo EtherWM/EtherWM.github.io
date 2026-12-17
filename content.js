@@ -9,7 +9,7 @@ window.ETHER_CONTENT = {
     {id:'kitchen',title:'Kitchen interaction',src:'assets/videos/kitchen-etherwm.mp4',poster:'assets/videos/kitchen-etherwm.webp',duration:65.8},
   ],
   teaserVideo: 'assets/videos/etherwm-teaser.mp4', loopPauseMs: 3000,
-  resources: { Paper: '', Code: '', Checkpoints: '', Datasets: '' },
+  resources: { Paper: 'https://arxiv.org/abs/2612.26939', Code: '', Checkpoints: '', Datasets: '' },
   videos: {
     long: {gt:'assets/videos/sink-gt.mp4',oscar:'assets/videos/sink-oscar.mp4',ours:'assets/videos/sink-etherwm.mp4'},
     droid: {gt:'',ctrl:'',oscar:'',mini:'',ours:''},

@@ -43,6 +43,12 @@ $('#close-figure').addEventListener('click',()=>dialog.close());dialog.addEventL
 // Fixed-size teaser / Figure 1 tabs. The toolbar's three grid columns never move.
 const teaser=$('#teaser-video'),teaserMute=$('#teaser-mute'),teaserPlay=$('#teaser-play');
 teaserMute.hidden=false;
+// Keep the entire cover visible until playback. Then use the native controls.
+if(C.teaserVideo){
+  teaser.controls=false;
+  teaser.addEventListener('play',()=>{teaser.controls=true;},{once:true});
+  teaser.addEventListener('click',()=>{if(!teaser.controls)teaserPlay.click();});
+}
 function overviewTab(name){for(const key of ['video','figure']){const active=key===name;$('#tab-'+key).setAttribute('aria-selected',String(active));$('#tab-'+key).tabIndex=active?0:-1;$('#'+key+'-panel').hidden=!active;}teaserMute.classList.toggle('inactive',name==='figure');teaserMute.disabled=name==='figure';if(name==='figure')teaser.pause();}
 for(const name of ['video','figure']){const button=$('#tab-'+name);button.addEventListener('click',()=>overviewTab(name));button.addEventListener('keydown',e=>{if(['ArrowLeft','ArrowRight','Home','End'].includes(e.key)){e.preventDefault();const next=e.key==='Home'?'video':e.key==='End'?'figure':name==='video'?'figure':'video';overviewTab(next);$('#tab-'+next).focus();}});}
 if(C.teaserVideo){teaser.src=C.teaserVideo;teaser.hidden=false;$('#teaser-placeholder').hidden=true;teaser.addEventListener('error',()=>{teaser.hidden=true;$('#teaser-placeholder').hidden=false;toast('Teaser unavailable. Showing its poster.');});}

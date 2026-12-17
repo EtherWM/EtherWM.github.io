@@ -2,9 +2,9 @@
 <html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="EtherWM: Motion-Guided Flow Correction for Long-Horizon Robot Video Prediction.">
+  <meta name="description" content="EtherWM: Large Video Models for Minute-Long Robot World Modeling.">
   <meta name="color-scheme" content="light dark">
-  <title>EtherWM · Long-Horizon Robot World Models</title>
+  <title>EtherWM · Minute-Long Robot World Modeling</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="hero.css">
@@ -13,7 +13,6 @@
 <body>
 <a class="skip" href="#overview">Skip to content</a>
 <svg class="svg-defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
-  <symbol id="i-logo" viewBox="0 0 32 32"><ellipse cx="16" cy="16" rx="14" ry="6" transform="rotate(-35 16 16)"/><ellipse cx="16" cy="16" rx="14" ry="6" transform="rotate(35 16 16)"/><circle cx="16" cy="16" r="3"/></symbol>
   <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></symbol>
   <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 14a9 9 0 0 1-11-11A9 9 0 1 0 21 14Z"/></symbol>
   <symbol id="i-volume" viewBox="0 0 24 24"><path d="m11 4-6 5H2v6h3l6 5zM16 8c3 2 3 6 0 8m3-11c5 4 5 10 0 14"/></symbol>
@@ -31,15 +30,15 @@
 </defs></svg>
 <header class="header">
   <div class="chapter-progress" role="progressbar" aria-label="Chapter progress" aria-valuemin="0" aria-valuemax="8" aria-valuenow="0"><div id="chapter-progress-fill"></div></div>
-  <a href="#home" class="brand" aria-label="EtherWM home"><svg><use href="#i-logo"/></svg>Ether<span>WM</span></a>
+  <a href="#home" class="brand" aria-label="EtherWM home"><img class="ew-light" src="assets/etherwm.svg" alt="EtherWM"><img class="ew-dark" src="assets/etherwm-white.svg" alt="EtherWM"></a>
   <nav aria-label="Chapters"><a href="#overview">Overview</a><a href="#method">Method</a><a href="#long-horizon">Long horizon</a><a href="#droid">More results</a><a href="#generalization">Generalization</a><a href="#ablation">Ablations</a><a href="#benchmark">Simulation</a><a href="#citation">Citation</a></nav>
   <button class="icon-button theme-toggle" aria-label="Switch to dark theme" title="Switch theme"><svg><use href="#i-moon"/></svg></button>
 </header>
 <main>
 <section id="home" class="hero">
   <div class="hero-content">
-    <h1>Ether<span>WM</span></h1>
-    <p class="hero-title"><span>Motion-Guided Flow Correction</span> <span>for Long-Horizon Robot Video Prediction</span></p>
+    <h1><img class="ew-light" src="assets/etherwm.svg" alt="EtherWM"><img class="ew-dark" src="assets/etherwm-white.svg" alt="EtherWM"></h1>
+    <p class="hero-title"><span>Large Video Models for</span> <span>Minute-Long Robot World Modeling</span></p>
     <p class="hero-sub">Minute-scale rollouts that stay with the action and keep the world in context.</p>
     <div class="resource-links" aria-label="Project resources">
       <button class="resource paper" data-resource="Paper" aria-expanded="false"><img src="assets/icons/arxiv.svg" alt="">arXiv Paper<span class="todo">TODO</span></button>
@@ -77,12 +76,12 @@
         <button role="tab" id="tab-video" aria-controls="video-panel" aria-selected="true"><svg><use href="#i-video"/></svg>Video</button>
         <button role="tab" id="tab-figure" aria-controls="figure-panel" aria-selected="false" tabindex="-1"><svg><use href="#i-figure"/></svg>Figure</button>
       </div>
-      <button id="teaser-mute" class="icon-button sound-button" aria-label="Unmute teaser" aria-pressed="false" title="Unmute teaser"><svg><use href="#i-muted"/></svg></button>
+      <button id="teaser-mute" class="icon-button sound-button" aria-label="Mute teaser" aria-pressed="true" title="Mute teaser"><svg><use href="#i-volume"/></svg></button>
     </div>
     <div class="overview-stage">
       <div id="video-panel" role="tabpanel" aria-labelledby="tab-video">
-        <div id="teaser-placeholder" class="teaser-placeholder"><img src="assets/videos/etherwm-teaser.webp" alt="EtherWM teaser preview" width="1280" height="720"><div class="teaser-placeholder-copy"><svg><use href="#i-play"/></svg><span>Teaser unavailable</span></div></div>
-        <video id="teaser-video" controls muted playsinline preload="metadata" poster="assets/videos/etherwm-teaser.webp" width="1920" height="1080" hidden aria-label="EtherWM teaser"></video>
+        <div id="teaser-placeholder" class="teaser-placeholder"><img src="assets/videos/etherwm-teaser.webp" alt="EtherWM teaser preview" width="1920" height="1080"><div class="teaser-placeholder-copy"><svg><use href="#i-play"/></svg><span>Teaser unavailable</span></div></div>
+        <video id="teaser-video" controls playsinline preload="metadata" poster="assets/videos/etherwm-teaser.webp" width="1920" height="1080" hidden aria-label="EtherWM teaser"></video>
         <button id="teaser-play" class="teaser-play" type="button" aria-label="Play teaser" title="Play teaser" hidden><svg aria-hidden="true"><use href="#i-play"/></svg></button>
       </div>
       <div id="figure-panel" role="tabpanel" aria-labelledby="tab-figure" hidden><button class="figure-button" data-figure="intro" aria-label="Enlarge Figure 1"><img src="assets/figures/intro.webp" alt="Figure 1: EtherWM preserves scene state and follows robot motion" width="2200" height="1238"></button></div>
@@ -169,7 +168,7 @@
   note   = {Anonymous manuscript}
 }</code></pre></div><span id="copy-status" role="status" aria-live="polite" class="copy-status"></span>
 </section>
-<footer class="footer"><a href="#home" class="brand"><svg><use href="#i-logo"/></svg>Ether<span>WM</span></a><a href="#home" class="back-top">Back to top ↑</a></footer>
+<footer class="footer"><a href="#home" class="brand"><img class="ew-light" src="assets/etherwm.svg" alt="EtherWM"><img class="ew-dark" src="assets/etherwm-white.svg" alt="EtherWM"></a><a href="#home" class="back-top">Back to top ↑</a></footer>
 </main>
 <dialog id="figure-dialog" aria-label="Paper figure viewer"><div class="dialog-bar"><span id="figure-title"></span><button id="close-figure" class="soft-button" aria-label="Close figure">Close ×</button></div><div class="dialog-scroll"><img id="figure-large" alt=""></div></dialog>
 <div id="toast" role="status" aria-live="polite"></div>

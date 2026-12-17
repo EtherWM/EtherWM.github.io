@@ -4,7 +4,7 @@
 
 ## 当前内容
 
-- 01 Overview：完整 teaser / Figure 1 切换；工具栏右侧提供与切换按钮平齐的静音图标，与原生音量控件同步。Teaser 为 143.4 秒、1080p / 30 fps，保留原音轨，默认静音、1× 手动播放；居中半透明播放按钮在播放时隐藏，暂停或结束时重新显示。
+- 01 Overview：完整 teaser / Figure 1 切换；工具栏右侧提供与切换按钮平齐的静音图标，与原生音量控件同步。Teaser 为 173 秒、1080p / 25 fps，英文解说与逐字字幕，点击后默认有声、1× 手动播放；播放前显示完整双榜封面，点击封面或蓝紫色按钮后启用原生控件。暂停或结束时重新显示播放按钮。
 - 02 Method：Figure 2 与循环流程动画。
 - 03 Long Horizon：110 秒 GT / OSCAR / EtherWM 比较与同步曲线。
 - 04 More Results：DROID 五模型比较，上排 GT / EtherWM，下排三个基线；Across everyday scenes 提供四种带时长的 GT / EtherWM 案例，四个额外案例的数据集来源尚未确认。
@@ -17,7 +17,7 @@
 
 ## 视频来源与命名
 
-完整 teaser：`EtherWM_teaser_v3/EtherWM_v3_full_with_intro.mp4` 原样复制为 `assets/videos/etherwm-teaser.mp4`，未重新编码，H.264 / AAC 与原画质保持一致；配套海报提取自第 1 秒。
+新版 teaser 和封面位于 `assets/videos/etherwm-teaser.mp4` 和 `assets/videos/etherwm-teaser.webp`，视频使用 H.264 / AAC。导航、首页、页脚的矢量字标分别使用 `assets/etherwm.svg` 和 `assets/etherwm-white.svg`。
 
 13 个来源文件导出为 22 个独立 H.264 视频。所有拼接画面均裁为单路，无重绘、插帧或放大。保留源帧率和帧数；CRF 18、yuv420p、faststart。每段附首帧 WebP。原素材文件保持原样。
 
