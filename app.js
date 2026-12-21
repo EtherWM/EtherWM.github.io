@@ -38,7 +38,6 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeResource();});
 // Full-resolution figures.
 const dialog=$('#figure-dialog');
 const figNames={
-  authors:'Authors and affiliations · EtherWM',
   intro:'Figure 1 · EtherWM overview',
   method:'Figure 2 · Motion-guided flow correction with H1 and H2 memory',
   'long-horizon':'Figure 3 · One example and 200 long episodes',
@@ -59,9 +58,7 @@ document.addEventListener('click',e=>{
   if(!button)return;
   const key=button.dataset.figure, image=$('#figure-large');
   image.src='assets/figures/'+key+'.webp';
-  image.alt=key==='authors'
-    ? $$('meta[name=citation_author]').map(m=>m.content).join(', ')+'. See the first page of the paper for affiliations.'
-    : figNames[key];
+  image.alt=figNames[key];
   $('#figure-title').textContent=figNames[key];
   dialog.showModal();
   $('.dialog-scroll',dialog).scrollTo(0,0);

@@ -66,6 +66,12 @@ if(C.resources.Paper!==paper||!html.includes('data-resource="Paper" href="'+pape
 const bib=fs.readFileSync(path.join(root,'assets/paper/etherwm.bib'),'utf8').trim();
 const authors=bib.match(/author\s*=\s*\{([^}]+)\}/)?.[1].split(/\s+and\s+/)||[];
 const listed=[...html.matchAll(/name="citation_author" content="([^"]+)"/g)].map(m=>m[1]);
+const byline=html.match(/<ol class="authors"[^>]*>([\s\S]+?)<\/ol>/)?.[1]||'';
+const credits=[...byline.matchAll(/<span>([^<]+)<\/span><sup>([^<]+)<\/sup>/g)];
+if(credits.map(m=>m[1]).join('|')!==listed.join('|'))errors.push('Author byline does not match the citation.');
+if(credits.map(m=>m[2]).join(' ')!=='1,2,* 1,3,* 4 1 5 2 6 7 11 8 9 9 9 10 8 1 1 2,† 1,11,† 1,†')errors.push('Affiliations differ from arXiv v2.');
+for(let i=1;i<=11;i++)if(!html.includes('id="institution-'+i+'"'))errors.push('Missing affiliation '+i);
+checkPath('assets/figures/affiliations.png');
 if(authors.length!==20||authors.join('|')!==listed.join('|')||!bib.includes(paper)||!bib.match(/year\s*=\s*\{2026\}/))errors.push('Invalid citation metadata.');
 if(!/title\s*=\s*\{\{EtherWM\}: Large Video Models for Minute-Long Robot World Modeling\}/.test(bib)||!bib.includes('2612.26939'))errors.push('Expected the public title with protected EtherWM capitalization.');
 if(!html.includes('<code id="citation-code">'+bib+'</code>'))errors.push('Copy and download citations do not match.');

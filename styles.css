@@ -331,12 +331,9 @@ th:first-child,td:first-child{font-size:13px;min-width:142px;max-width:195px;whi
 }
 
 /* Paper figures, evidence tables and citation. */
-.paper-meta,.paper-links,.paper-refs,.citation-actions{display:flex;align-items:center;flex-wrap:wrap;gap:12px 24px}
-.paper-meta{margin-top:24px;color:#294c8d;font-size:16px;font-weight:600}
-.paper-meta button{padding:0;background:transparent;color:inherit}
-.paper-meta a,.paper-meta button,.paper-links a,.citation-actions a{padding-block:5px}
-.paper-meta a:hover,.paper-meta button:hover,.paper-links a:hover,.citation-actions a:hover{text-decoration:underline;text-underline-offset:4px}
-[data-theme=dark] .paper-meta{color:#c0d8ff}
+.paper-links,.paper-refs,.citation-actions{display:flex;align-items:center;flex-wrap:wrap;gap:12px 24px}
+.paper-links a,.citation-actions a{padding-block:5px}
+.paper-links a:hover,.citation-actions a:hover{text-decoration:underline;text-underline-offset:4px}
 .paper-refs{gap:16px;flex-shrink:0}
 .source-note,.experiment .experiment-description,.paper-table p{font-size:14px;line-height:1.55;color:var(--muted)}
 .source-note{text-align:center;margin-top:12px}
@@ -393,7 +390,6 @@ th:first-child,td:first-child{font-size:13px;min-width:142px;max-width:195px;whi
 }
 @media(max-width:700px){
   .memory-pair{grid-template-columns:1fr}
-  .paper-meta{font-size:14px;gap:8px 18px;margin-top:17px}
   .paper-table summary{font-size:15px}
   .paper-plots.charts{display:flex;gap:18px}
   .case-heading .paper-refs{gap:15px}
