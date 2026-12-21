@@ -43,6 +43,7 @@
 
 ## 维护
 
+- 修改样式表或脚本后，运行 `node scripts/validate.mjs --update-assets`，把更新后的 `index.html` 一起提交。版本号由文件内容生成，避免浏览器沿用旧缓存。
 - content.js 配置视频、表格和资源链接。尚未公开的代码、检查点与数据集保留占位提示。
 - scripts/prepare_videos.py 可增量导出实验视频。scripts/package.py 打包离线目录。
 - 更新引用时同步检查 index.html 中的 citation 元数据、可复制的 BibTeX 与 assets/paper/etherwm.bib。同步更新 PDF 及配图后运行 node scripts/validate.mjs。

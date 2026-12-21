@@ -1,4 +1,5 @@
 import fs from 'node:fs';
+import { createHash } from 'node:crypto';
 import path from 'node:path';
 import vm from 'node:vm';
 import { fileURLToPath } from 'node:url';
@@ -12,9 +13,20 @@ function checkPath(relative){
   if(!relative||relative.startsWith('#'))return;
   if(relative==='https://arxiv.org/abs/2612.26939')return;
   if(/^(https?:|data:|mailto:)/.test(relative)){errors.push('Unexpected remote dependency or link: '+relative);return;}
-  if(!fs.existsSync(path.join(root,relative.split('#')[0])))errors.push('Missing: '+relative);else checked++;
+  if(!fs.existsSync(path.join(root,relative.split(/[?#]/)[0])))errors.push('Missing: '+relative);else checked++;
 }
-const html=fs.readFileSync(path.join(root,'index.html'),'utf8');
+// Keep cached CSS and JS in sync with the markup, including on Windows checkouts.
+const index=path.join(root,'index.html');
+const original=fs.readFileSync(index,'utf8');
+const html=original.replace(/\b(src|href)="([\w./-]+\.(?:css|js))(?:\?v=[\da-f]+)?"/g,(_,attr,file)=>{
+  const source=fs.readFileSync(path.join(root,file),'utf8').replace(/\r\n/g,'\n');
+  const version=createHash('sha256').update(source).digest('hex').slice(0,12);
+  return attr+'="'+file+'?v='+version+'"';
+});
+if(html!==original){
+  if(process.argv.includes('--update-assets'))fs.writeFileSync(index,html);
+  else errors.push('Stale CSS or JS links. Run node scripts/validate.mjs --update-assets');
+}
 for(const match of html.matchAll(/\b(?:src|href)="([^"]+)"/g))checkPath(match[1]);
 for(const [key,config] of Object.entries(C.experiments)){
   for(const [id] of config.models){
