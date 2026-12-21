@@ -3,6 +3,30 @@
 <head>
   <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="description" content="EtherWM: Large Video Models for Minute-Long Robot World Modeling.">
+  <meta name="citation_title" content="EtherWM: Large Video Models for Minute-Long Robot World Modeling">
+  <meta name="citation_author" content="Shiqin Nie">
+  <meta name="citation_author" content="Junyu Wu">
+  <meta name="citation_author" content="Youyi Kou">
+  <meta name="citation_author" content="Xiang Liu">
+  <meta name="citation_author" content="Brian Qiu">
+  <meta name="citation_author" content="Yinchen Tian">
+  <meta name="citation_author" content="Baohua Yin">
+  <meta name="citation_author" content="Jiajun Liu">
+  <meta name="citation_author" content="Jingheng Ma">
+  <meta name="citation_author" content="Shiji Zhou">
+  <meta name="citation_author" content="Guocai Yao">
+  <meta name="citation_author" content="Zhiwei Yu">
+  <meta name="citation_author" content="Pengwei Wang">
+  <meta name="citation_author" content="Zeyu Zhang">
+  <meta name="citation_author" content="Zhaoxin Fan">
+  <meta name="citation_author" content="Mengdi Xu">
+  <meta name="citation_author" content="Miao Liu">
+  <meta name="citation_author" content="TieLin Shi">
+  <meta name="citation_author" content="Sen Cui">
+  <meta name="citation_author" content="Changshui Zhang">
+  <meta name="citation_publication_date" content="2026/12/16">
+  <meta name="citation_arxiv_id" content="2612.26939">
+  <meta name="citation_pdf_url" content="https://etherwm.github.io/assets/paper/paper.pdf">
   <meta name="color-scheme" content="light dark">
   <title>EtherWM · Minute-Long Robot World Modeling</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
@@ -31,7 +55,7 @@
 <header class="header">
   <div class="chapter-progress" role="progressbar" aria-label="Chapter progress" aria-valuemin="0" aria-valuemax="8" aria-valuenow="0"><div id="chapter-progress-fill"></div></div>
   <a href="#home" class="brand" aria-label="EtherWM home"><img class="ew-light" src="assets/etherwm.svg" alt="EtherWM"><img class="ew-dark" src="assets/etherwm-white.svg" alt="EtherWM"></a>
-  <nav aria-label="Chapters"><a href="#overview">Overview</a><a href="#method">Method</a><a href="#long-horizon">Long horizon</a><a href="#droid">More results</a><a href="#generalization">Generalization</a><a href="#ablation">Ablations</a><a href="#benchmark">Simulation</a><a href="#citation">Citation</a></nav>
+  <nav aria-label="Chapters"><a href="#overview">Overview</a><a href="#method">Method</a><a href="#long-horizon">Long horizon</a><a href="#droid">More results</a><a href="#generalization">Generalization</a><a href="#ablation">Ablations</a><a href="#benchmark">Evaluation</a><a href="#citation">Citation</a></nav>
   <button class="icon-button theme-toggle" aria-label="Switch to dark theme" title="Switch theme"><svg><use href="#i-moon"/></svg></button>
 </header>
 <main>
@@ -39,9 +63,9 @@
   <div class="hero-content">
     <h1><img class="ew-light" src="assets/etherwm.svg" alt="EtherWM"><img class="ew-dark" src="assets/etherwm-white.svg" alt="EtherWM"></h1>
     <p class="hero-title"><span>Large Video Models for</span> <span>Minute-Long Robot World Modeling</span></p>
-    <p class="hero-sub">Minute-scale rollouts that stay with the action and keep the world in context.</p>
+    <div class="paper-meta"><button data-figure="authors" aria-haspopup="dialog">Authors &amp; affiliations ↗</button><a href="#citation">Cite this work ↓</a></div>
     <div class="resource-links" aria-label="Project resources">
-      <button class="resource paper" data-resource="Paper" aria-expanded="false"><img src="assets/icons/arxiv.svg" alt="">arXiv Paper<span class="todo">TODO</span></button>
+      <a class="resource paper" data-resource="Paper" href="https://arxiv.org/abs/2612.26939" target="_blank" rel="noopener"><img src="assets/icons/arxiv.svg" alt="">arXiv Paper</a>
       <button class="resource code" data-resource="Code" aria-expanded="false"><img src="assets/icons/github.svg" alt="">Code<span class="todo">TODO</span></button>
       <button class="resource weights" data-resource="Checkpoints" aria-expanded="false"><img src="assets/icons/huggingface.svg" alt="">Checkpoints<span class="todo">TODO</span></button>
       <button class="resource data" data-resource="Datasets" aria-expanded="false"><img src="assets/icons/huggingface.svg" alt="">Datasets<span class="todo">TODO</span></button>
@@ -84,39 +108,65 @@
         <video id="teaser-video" controls playsinline preload="metadata" poster="assets/videos/etherwm-teaser.webp" width="1920" height="1080" hidden aria-label="EtherWM teaser"></video>
         <button id="teaser-play" class="teaser-play" type="button" aria-label="Play teaser" title="Play teaser" hidden><svg aria-hidden="true"><use href="#i-play"/></svg></button>
       </div>
-      <div id="figure-panel" role="tabpanel" aria-labelledby="tab-figure" hidden><button class="figure-button" data-figure="intro" aria-label="Enlarge Figure 1"><img src="assets/figures/intro.webp" alt="Figure 1: EtherWM preserves scene state and follows robot motion" width="2200" height="1238"></button></div>
+      <div id="figure-panel" role="tabpanel" aria-labelledby="tab-figure" hidden><button class="figure-button overview-figure" data-figure="intro" aria-label="Enlarge Figure 1. EtherWM architecture, long-horizon prediction, action transfer and real-robot evaluation"><img loading="lazy" src="assets/figures/intro.webp" width="2501" height="1281" alt="Figure 1. EtherWM architecture, long-horizon prediction, action transfer and real-robot evaluation"></button></div>
     </div>
   </div>
   <div class="method-notes">
-    <article class="note-mint"><span class="note-number">01</span><h3>Forecast the change.</h3><p>Predict the next state<br> from actions and history.</p><div class="mini-tokens" aria-hidden="true"><i></i><i></i><i></i><i></i></div></article>
+    <article class="note-mint"><span class="note-number">01</span><h3>Forecast the change.</h3><p>Predict latent changes<br>from actions and history.</p><div class="mini-tokens" aria-hidden="true"><i></i><i></i><i></i><i></i></div></article>
     <article class="note-blue"><span class="note-number">02</span><h3>Correct the flow.</h3><p>Guide each denoising step<br> with motion forecasts.</p><svg class="note-flow" viewBox="0 0 150 24" aria-hidden="true"><path d="M0 18C30 18 25 4 50 5S80 22 100 14 130 10 150 5"/><path d="M0 18C40 17 70 12 150 5"/></svg></article>
-    <article class="note-lilac"><span class="note-number">03</span><h3>Carry the context.</h3><p>Keep recent details<br> and long-term memory.</p><div class="mini-tokens archive" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div></article>
+    <article class="note-lilac"><span class="note-number">03</span><h3>Carry the context.</h3><p>Read recent details from H1<br>and earlier events from H2.</p><div class="mini-tokens archive" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div></article>
   </div>
 </section>
 
 <section id="method" class="section section-tinted">
-  <div class="section-heading"><p class="eyebrow">02 / Method</p><h2>Predict. Correct. Continue.</h2><button class="text-button heading-link" data-figure="method">View full paper figure ↗</button></div>
-  <button class="figure-button method-figure" data-figure="method" aria-label="Enlarge method figure"><img loading="lazy" src="assets/figures/method.webp" alt="Motion Tower, shared memory and analytic velocity correction guide the MiniMax-H3 generator" width="2600" height="1463"></button>
+  <div class="section-heading"><p class="eyebrow">02 / Method</p><h2>Predict. Correct. Continue.</h2>
+    <div class="section-details"><p class="section-intro">The Motion Tower forecasts the sequence of changes for each video chunk. MiniMax-H3 uses that forecast at every denoising step.</p><button class="text-button" data-figure="method">View Figure 2 ↗</button></div>
+  </div>
+  <button class="figure-button method-figure" data-figure="method" aria-label="Enlarge Figure 2. Motion Tower and MiniMax-H3 read H1 short-term references and the H2 long-term archive."><img loading="lazy" src="assets/figures/method.webp" width="3001" height="1695" alt="Figure 2. Motion Tower and MiniMax-H3 read H1 short-term references and the H2 long-term archive."></button>
+  <div class="memory-pair">
+    <p><b>H1 · Recent context</b>The latest 15 latent positions provide up to 360 tokens.</p>
+    <p><b>H2 · Earlier context</b>The initial anchor and up to 20 earlier positions provide up to 2,016 tokens.</p>
+  </div>
   <div class="loop-intro"><div><h3>One chunk. Then the next.</h3></div><button id="method-play" class="icon-button" aria-label="Pause method animation" title="Pause method animation" aria-pressed="false"><svg><use href="#i-pause"/></svg></button></div>
   <div id="method-loop" class="method-loop" role="img" aria-label="Loop: history and actions enter the Motion Tower; motion forecasts correct denoising; generated video updates history and compressed memory for the next chunk.">
     <svg class="loop-connectors" viewBox="0 0 1100 350" preserveAspectRatio="none" aria-hidden="true"><defs><marker id="arrow-soft" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="m0 0 7 4-7 4" fill="currentColor" stroke="none"/></marker></defs><path class="loop-route route-forward route-one" d="M330 212H384" marker-end="url(#arrow-soft)" pathLength="1"/><path class="loop-route route-forward route-two" d="M717 212H771" marker-end="url(#arrow-soft)" pathLength="1"/><path class="loop-route route-return" d="M935 100V38H165V100" marker-end="url(#arrow-soft)" pathLength="1"/></svg>
     <div class="loop-return-label">Update history &amp; memory. Repeat.</div>
-    <div class="loop-card forecast-card"><span class="step-index">01</span><h4>Forecast</h4><p>History + actions</p><div class="token-sequence history-tokens" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="loop-operation">Motion Tower <span>→ Δz</span></div></div>
+    <div class="loop-card forecast-card"><span class="step-index">01</span><h4>Forecast</h4><p>History, actions, H1 &amp; H2</p><div class="token-sequence history-tokens" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="loop-operation">Motion Tower <span>→ Δz</span></div></div>
     <div class="loop-card correct-card"><span class="step-index">02</span><h4>Correct</h4><p>Each denoising step</p><div class="correction-visual" aria-hidden="true"><span>v</span><b>+</b><span class="delta-token">Δv</span><b>→</b><span class="corrected-token">v′</span></div><div class="loop-operation">Motion-guided flow</div></div>
-    <div class="loop-card generate-card"><span class="step-index">03</span><h4>Continue</h4><p>Generate the next chunk</p><div class="token-sequence output-tokens" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="loop-operation">Append to memory <span>↗</span></div></div>
+    <div class="loop-card generate-card"><span class="step-index">03</span><h4>Continue</h4><p>Generate the next chunk</p><div class="token-sequence output-tokens" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="loop-operation">Refresh H1 &amp; H2 <span>↗</span></div></div>
   </div>
 </section>
 
 <section id="long-horizon" class="section">
-  <div class="section-heading"><p class="eyebrow">03 / Long Horizon</p><h2>Beyond the first few seconds.</h2><div class="section-details"><p class="section-intro">110 seconds of continuous, action-conditioned prediction.</p><button class="text-button" data-figure="long-horizon">View full paper figure ↗</button></div></div>
-  <button class="figure-button sequence-strip" data-figure="long-horizon" aria-label="Enlarge the 110-second comparison"><img loading="lazy" src="assets/figures/long-horizon-strip.webp" alt="Ground truth, OSCAR and EtherWM at 0, 20, 40, 60, 80, 100 and 110 seconds" width="2201" height="828"></button>
+  <div class="section-heading"><p class="eyebrow">03 / Long Horizon</p><h2>Beyond the first few seconds.</h2>
+    <div class="section-details"><p class="section-intro">Follow the cup through a single 110-second rollout.</p><div class="paper-refs"><button class="text-button" data-figure="long-horizon">Figure 3 ↗</button><button class="text-button" data-figure="contact">Close-ups · Fig. 4 ↗</button></div></div>
+  </div>
+  <button class="figure-button sequence-strip" data-figure="long-horizon" aria-label="Enlarge Figure 3. Ground truth, OSCAR-2B and EtherWM at seven timestamps"><img loading="lazy" src="assets/figures/long-horizon-strip.webp" width="2501" height="950" alt="Figure 3. Ground truth, OSCAR-2B and EtherWM at seven timestamps"></button>
   <div id="player-long" class="experiment"></div>
+  <div class="study-heading"><h3>Across 200 long episodes</h3><p>In the final 20 seconds, EtherWM leads MiniWorld by 2.6 dB in PSNR and 9 points in trajectory accuracy.</p></div>
+  <button class="figure-button sequence-strip" data-figure="long-horizon" aria-label="Enlarge Figure 3. Four evaluation windows on 100 DROID and 100 AgiBot episodes"><img loading="lazy" src="assets/figures/windows.webp" width="2501" height="609" alt="Figure 3. Four evaluation windows on 100 DROID and 100 AgiBot episodes"></button>
+  <details class="paper-table" id="matched">
+    <summary>Table 4 · Matched trajectories</summary>
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Table 4 · Matched trajectories">
+      <table><caption class="sr-only">Table 4 · Matched trajectories</caption><thead><tr><th scope="col">Model</th><th scope="col">PSNR (dB) ↑</th><th scope="col">SSIM ↑</th><th scope="col">LPIPS ↓</th><th scope="col">FVD ↓</th><th scope="col">Trajectory accuracy ↑</th></tr></thead><tbody><tr><th scope="row">Ctrl-World</th><td>20.00</td><td>0.760</td><td>0.160</td><td>160.00</td><td>58.73</td></tr><tr><th scope="row">OSCAR</th><td>20.40</td><td>0.770</td><td>0.150</td><td>150.00</td><td>59.66</td></tr><tr><th scope="row">MiniWorld</th><td>21.10</td><td>0.790</td><td>0.120</td><td>125.00</td><td>62.32</td></tr><tr class="our-row"><th scope="row">EtherWM</th><td>21.98</td><td>0.802</td><td>0.096</td><td>98.04</td><td>63.51</td></tr></tbody></table>
+    </div>
+    <p>All models see the same initial views and recorded trajectories across 8,654 DROID and AgiBot episodes.</p>
+  </details>
 </section>
 
 <section id="droid" class="section section-tinted">
-  <div class="section-heading"><p class="eyebrow">04 / More Results</p><h2>The details should stay.</h2><div class="section-details"><p class="section-intro">DROID benchmark comparisons, followed by additional everyday-scene rollouts.</p><button class="text-button" data-figure="droid">View full paper figure ↗</button></div></div>
-  <button class="figure-button sequence-strip" data-figure="droid" aria-label="Enlarge DROID comparison"><img loading="lazy" src="assets/figures/droid-strip.webp" alt="DROID keyframes compare GT, Ctrl-World, OSCAR, MiniWorld and EtherWM over 60 seconds" width="2200" height="1220"></button>
+  <div class="section-heading"><p class="eyebrow">04 / More Results</p><h2>The details should stay.</h2>
+    <div class="section-details"><p class="section-intro">Watch the gripper at 12 seconds and compare the scene at 48 seconds.</p><button class="text-button" data-figure="droid">View Figure 7 ↗</button></div>
+  </div>
+  <button class="figure-button sequence-strip" data-figure="droid" aria-label="Enlarge Figure 7. DROID reference frames and four model predictions over 60 seconds"><img loading="lazy" src="assets/figures/droid-strip.webp" width="2501" height="1369" alt="Figure 7. DROID reference frames and four model predictions over 60 seconds"></button>
   <div id="player-droid" class="experiment"></div>
+  <details class="paper-table" id="consistency">
+    <summary>Table 12 · Temporal consistency on 50 episodes</summary>
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Table 12 · Temporal consistency on 50 episodes">
+      <table><caption class="sr-only">Table 12 · Temporal consistency on 50 episodes</caption><thead><tr><th scope="col">Model</th><th scope="col">Action ↑</th><th scope="col">Interaction ↑</th><th scope="col">Both verified ↑</th><th scope="col">Joint outcome unclear</th></tr></thead><tbody><tr><th scope="row">MiniWorld</th><td>31 / 50 (62%)</td><td>25 / 50 (50%)</td><td>21 / 50 (42%)</td><td>3 / 50 (6%)</td></tr><tr class="our-row"><th scope="row">EtherWM</th><td>43 / 50 (86%)</td><td>39 / 50 (78%)</td><td>36 / 50 (72%)</td><td>2 / 50 (4%)</td></tr></tbody></table>
+    </div>
+    <p>A joint pass requires both the visible action state and the object interaction to be consistent in the same episode. Unverifiable cases remain in the denominator.</p>
+  </details>
   <div id="player-extras-droid" class="rollout-gallery"></div>
 </section>
 
@@ -124,18 +174,18 @@
   <div class="section-heading"><p class="eyebrow">05 / Generalization</p><h2>Same scene. Different actions.</h2></div>
   <div class="transfer-equation"><span>Scene 1<small>visual context</small></span><b>+</b><span>Scene 2<small>execution trajectory</small></span><b>→</b><span class="accent">New rollout<small>EtherWM prediction</small></span></div>
   <div class="fold-case">
-    <div class="case-heading"><h3>Clothes folding. Transferring the action.</h3><button class="text-button" data-figure="transfer">View Figure 3 ↗</button></div>
-    <button class="figure-button sequence-strip transfer-evidence" data-figure="transfer" aria-label="Enlarge Figure 3 folding action transfer"><img loading="lazy" src="assets/figures/transfer-strip.webp" alt="Paper keyframes: Scene 2 action source, Scene 1 appearance source, and EtherWM with transferred actions" width="2060" height="850"></button>
+    <div class="case-heading"><h3>Clothes folding</h3><div class="paper-refs"><button class="text-button" data-figure="transfer-strip">At 70 s · Fig. 5 ↗</button><button class="text-button" data-figure="transfer">Full sequence · Fig. 9 ↗</button></div></div>
+    <button class="figure-button sequence-strip transfer-evidence" data-figure="transfer-strip" aria-label="Enlarge Figure 5. Receiving scene, source trajectory and transferred prediction after 70 seconds"><img loading="lazy" src="assets/figures/transfer-strip.webp" width="2501" height="692" alt="Figure 5. Receiving scene, source trajectory and transferred prediction after 70 seconds"></button>
     <div id="player-transfer" class="experiment"></div>
   </div>
   <div class="wipe-case">
-    <div class="case-heading"><h3>Table wiping. Transferring the action.</h3><button class="text-button" data-figure="wipe">View Figure 7 ↗</button></div>
-    <button class="figure-button sequence-strip wipe-evidence" data-figure="wipe" aria-label="Enlarge Figure 7 action-transfer comparison"><img loading="lazy" src="assets/figures/wipe-strip.webp" alt="Figure 7: EtherWM, OSCAR, Ctrl-World and MiniWorld under transferred actions, from 0 to 60 paper seconds" width="1856" height="896"></button>
+    <div class="case-heading"><h3>Tabletop action transfer on DROID</h3><button class="text-button" data-figure="wipe">View Figure 10 ↗</button></div>
+    <button class="figure-button sequence-strip wipe-evidence" data-figure="wipe" aria-label="Enlarge Figure 10. Two reference scenes and the EtherWM prediction for a transferred trajectory"><img loading="lazy" src="assets/figures/wipe-strip.webp" width="2501" height="1068" alt="Figure 10. Two reference scenes and the EtherWM prediction for a transferred trajectory"></button>
     <div id="player-wipe" class="experiment"></div>
   </div>
   <div class="transfer-results">
-    <div class="result-table-card"><div class="result-title"><h3>Action transfer</h3><button class="soft-button" id="replay-transfer"><svg><use href="#i-replay"/></svg>Replay</button></div><p>Trajectory accuracy · 8,654 episodes</p><div class="table-wrap" tabindex="0" aria-label="Action-transfer trajectory accuracy"><table id="transfer-table"><caption class="sr-only">Table 3. Matched and transferred trajectory accuracy. Drop is matched minus transferred.</caption></table></div></div>
-    <div class="result-table-card"><div class="result-title"><h3>Frame-wise quality</h3><button class="soft-button" id="replay-quality"><svg><use href="#i-replay"/></svg>Replay</button></div><p>Qwen2.5-VL · 500 DROID episodes · scores / 10</p><div class="table-wrap" tabindex="0" aria-label="Frame-wise action-transfer quality"><table id="quality-table"><caption class="sr-only">Table 4. Frame-wise Qwen2.5-VL-72B assessment. These scores do not measure temporal consistency.</caption></table></div></div>
+    <div class="result-table-card"><div class="result-title"><h3>Action transfer</h3><button class="soft-button" id="replay-transfer"><svg><use href="#i-replay"/></svg>Replay</button></div><p>Table 3 · Trajectory accuracy on 8,654 pairs</p><div class="table-wrap" tabindex="0" aria-label="Action-transfer trajectory accuracy"><table id="transfer-table"><caption class="sr-only">Table 3. Matched and transferred trajectory accuracy on 8,654 pairs. Drop is matched minus transferred.</caption></table></div></div>
+    <div class="result-table-card"><div class="result-title"><h3>Frame-wise quality</h3><button class="soft-button" id="replay-quality"><svg><use href="#i-replay"/></svg>Replay</button></div><p>Table 6 · Qwen2.5-VL-72B · 500 DROID episodes · 0–10</p><div class="table-wrap" tabindex="0" aria-label="Frame-wise action-transfer quality"><table id="quality-table"><caption class="sr-only">Table 6. Frame-wise Qwen2.5-VL-72B assessment. These scores do not measure temporal consistency.</caption></table></div></div>
   </div>
 </section>
 
@@ -143,30 +193,88 @@
 
 <section id="ablation" class="section section-tinted">
   <div class="section-heading"><p class="eyebrow">06 / Ablations</p><h2>Remember the scene. Follow the motion.</h2></div>
-  <div class="evidence-header"><button class="text-button" data-figure="ablation">View full paper figure ↗</button></div>
-  <button class="figure-button sequence-strip ablation-evidence" data-figure="ablation" aria-label="Enlarge component ablation figure"><img loading="lazy" src="assets/figures/ablation-strip.webp" alt="Paper detail comparison at 8 seconds: ground truth, without memory, without both, and EtherWM" width="2000" height="390"></button>
+  <div class="evidence-header paper-refs"><button class="text-button" data-figure="ablation">Full sequence · Fig. 12 ↗</button><button class="text-button" data-figure="ablation-strip">Close-ups · Fig. 13 ↗</button></div>
+  <button class="figure-button sequence-strip ablation-evidence" data-figure="ablation-strip" aria-label="Enlarge Figure 13. Dustpan detail at 8 seconds and gripper position at 32 seconds"><img loading="lazy" src="assets/figures/ablation-strip.webp" width="2501" height="861" alt="Figure 13. Dustpan detail at 8 seconds and gripper position at 32 seconds"></button>
   <div id="player-ablation" class="experiment"></div>
-  <div class="table-controls ablation-controls"><span>Component ablations</span><div><button class="soft-button" id="replay-ablation"><svg><use href="#i-replay"/></svg>Replay</button></div></div>
+  <div class="table-controls ablation-controls"><span>Tables 8–9 · Component ablations on 500 episodes</span><div><button class="soft-button" id="replay-ablation"><svg><use href="#i-replay"/></svg>Replay</button></div></div>
   <div class="table-wrap ablation-table" tabindex="0" aria-label="Scrollable component ablation table"><table id="ablation-table"><caption class="sr-only">Component ablations on 500 held-out episodes, 250 DROID and 250 AgiBot.</caption></table></div>
   <div class="table-legend"><span><b>Bold</b> Best</span><span><u>Underlined</u> Second best</span></div>
+  <details class="paper-table" id="correction">
+    <summary>Table 10 · How the correction is trained</summary>
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Table 10 · How the correction is trained">
+      <table><caption class="sr-only">Table 10 · How the correction is trained</caption><thead><tr><th scope="col">Variant</th><th scope="col">Tower supervision</th><th scope="col">Gain</th><th scope="col">Late PSNR ↑</th><th scope="col">LPIPS ↓</th><th scope="col">Trajectory accuracy ↑</th></tr></thead><tbody><tr><th scope="row">Fixed strength</th><td>Transition + correction</td><td>Fixed at 0.05</td><td>20.60</td><td>0.140</td><td>71.83</td></tr><tr><th scope="row">Frozen Motion Tower</th><td>None</td><td>Learned</td><td>20.00</td><td>0.160</td><td>67.03</td></tr><tr><th scope="row">Without correction feedback</th><td>Transition only</td><td>Learned</td><td>20.87</td><td>0.138</td><td>71.45</td></tr><tr class="our-row"><th scope="row">EtherWM</th><td>Transition + correction</td><td>Learned</td><td>21.26</td><td>0.130</td><td>73.35</td></tr></tbody></table>
+    </div>
+    <p>Each variant uses both memory banks. Late PSNR measures frames after 30 seconds.</p>
+  </details>
+  <details class="paper-table" id="uncertainty">
+    <summary>Table 11 · Paired differences and 95% confidence intervals</summary>
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Table 11 · Paired differences and 95% confidence intervals">
+      <table><caption class="sr-only">Table 11 · Paired differences and 95% confidence intervals</caption><thead><tr><th scope="col">Comparison</th><th scope="col">Metric</th><th scope="col">N</th><th scope="col">Difference</th><th scope="col">95% CI</th></tr></thead><tbody><tr><th scope="row">Full − fixed strength</th><td>Late PSNR (dB)</td><td>500</td><td>+0.66</td><td>[0.31, 1.01]</td></tr><tr><th scope="row">Full − frozen tower</th><td>Late PSNR (dB)</td><td>500</td><td>+1.26</td><td>[0.87, 1.65]</td></tr><tr><th scope="row">Full − no memory</th><td>Trajectory accuracy</td><td>500</td><td>−1.54</td><td>[−3.29, 0.21]</td></tr><tr><th scope="row">EtherWM − MiniWorld</th><td>Matched accuracy</td><td>8,654</td><td>+1.19</td><td>[0.35, 2.03]</td></tr><tr><th scope="row">EtherWM − MiniWorld</th><td>Transfer accuracy</td><td>8,654</td><td>+17.37</td><td>[16.63, 18.11]</td></tr><tr><th scope="row">MiniWorld drop − EtherWM drop</th><td>Accuracy drop</td><td>8,654</td><td>+16.18</td><td>[15.34, 17.02]</td></tr></tbody></table>
+    </div>
+    <p>Each row subtracts the second result from the first. Accuracy drop is the matched score minus the transfer score.</p>
+  </details>
 </section>
 
 <section id="benchmark" class="section">
-  <div class="section-heading"><p class="eyebrow">07 / Simulation Datasets</p><h2>Action following. Measured.</h2><p class="section-intro">Additional evaluation on the RoboTwin 2.0 simulation benchmark: 50 tasks, 500 episodes. Best on 5 of 7 metrics.</p></div>
-  <div class="table-controls"><span>All metrics ↑</span><div><button class="soft-button" id="replay-table"><svg><use href="#i-replay"/></svg>Replay</button></div></div>
-  <div class="table-wrap" tabindex="0" aria-label="Scrollable WorldArena results"><table id="benchmark-table"><caption class="sr-only">WorldArena evaluation on RoboTwin 2.0. All values from the manuscript.</caption></table></div>
+  <div class="section-heading"><p class="eyebrow">07 / Evaluation</p><h2>From predictions to robot actions.</h2>
+    <div class="section-details"><p class="section-intro">On AgiBot G2, EtherWM recorded the highest single-view scores for the first 30 seconds and the full episode.</p><button class="text-button" data-figure="oracle">View Figure 8 ↗</button></div>
+  </div>
+  <button class="figure-button sequence-strip oracle-board" data-figure="oracle" aria-label="Enlarge Figure 8. WorldOracle-Core 81.79 and WorldOracle-Long 74.40 on AgiBot G2, December 17, 2026"><img loading="lazy" src="assets/figures/oracle.webp" width="2501" height="959" alt="Figure 8. WorldOracle-Core 81.79 and WorldOracle-Long 74.40 on AgiBot G2, December 17, 2026"></button>
+  <p class="source-note">WorldOracle · AgiBot G2 · Single-view scores on December 17, 2026</p>
+  <div class="study-heading"><h3>Real-robot task success</h3><p>We kept the π<sub>0.5</sub> policy fixed and changed only the world model that ranks candidate actions.</p></div>
+  <div class="robot-pair">
+    <article>
+      <h4>AgiBot Genie G1 <span>Fig. 11 · Table 7</span></h4>
+      <button class="figure-button robot-figure" data-figure="genie" aria-label="Enlarge Figure 11. Banana placement on a plate and apple placement in a drawer on AgiBot Genie G1"><img loading="lazy" src="assets/figures/genie.webp" width="2501" height="1571" alt="Figure 11. Banana placement on a plate and apple placement in a drawer on AgiBot Genie G1"></button>
+      <table aria-label="AgiBot Genie G1 task success">
+        <thead><tr><th>Task</th><th>MiniWorld</th><th>EtherWM</th></tr></thead>
+        <tbody><tr><th scope="row">Banana on plate</th><td>9/20 · 45.0%</td><td>13/20 · 65.0%</td></tr>
+        <tr><th scope="row">Apple in drawer</th><td>10/24 · 41.7%</td><td>14/24 · 58.3%</td></tr></tbody>
+      </table>
+    </article>
+    <article>
+      <h4>Franka <span>Fig. 14 · Table 13</span></h4>
+      <button class="figure-button robot-figure" data-figure="franka" aria-label="Enlarge Figure 14. Cloth placement in a drawer and tabletop cleanup on Franka"><img loading="lazy" src="assets/figures/franka.webp" width="2501" height="1586" alt="Figure 14. Cloth placement in a drawer and tabletop cleanup on Franka"></button>
+      <table aria-label="Franka task success">
+        <thead><tr><th>Task</th><th>MiniWorld</th><th>EtherWM</th></tr></thead>
+        <tbody><tr><th scope="row">Cloth placement</th><td>7/20 · 35.0%</td><td>12/20 · 60.0%</td></tr>
+        <tr><th scope="row">Tabletop cleanup</th><td>8/24 · 33.3%</td><td>14/24 · 58.3%</td></tr></tbody>
+      </table>
+    </article>
+  </div>
+  <div class="study-heading"><h3>WorldArena on RoboTwin 2.0</h3><p>EtherWM leads on five of seven metrics. Action Following measures how much the predictions change across instructions for the same initial frame.</p></div>
+  <div class="table-controls"><span>Table 5 · All metrics ↑</span><div><button class="soft-button" id="replay-table"><svg><use href="#i-replay"/></svg>Replay</button></div></div>
+  <div class="table-wrap" tabindex="0" aria-label="Scrollable WorldArena results"><table id="benchmark-table"><caption class="sr-only">WorldArena evaluation on RoboTwin 2.0. Scores are multiplied by 100. Higher is better.</caption></table></div>
   <div class="table-legend"><span><b>Bold</b> Best</span><span><u>Underlined</u> Second best</span><span id="reveal-status" class="sr-only" aria-live="polite"></span></div>
 </section>
 
 <section id="citation" class="section section-tinted citation-section">
-  <div class="section-heading"><p class="eyebrow">08 / Citation</p><h2>Cite EtherWM.</h2></div>
-  <div class="citation-card"><div class="citation-toolbar"><span>BibTeX</span><button id="copy-citation" class="soft-button" aria-label="Copy BibTeX"><svg><use href="#i-copy"/></svg><span>Copy</span></button></div><pre><code id="citation-code">@misc{etherwm2027,
-  title  = {EtherWM: Motion-Guided Flow Correction
-            for Long-Horizon Robot Video Prediction},
-  author = {Anonymous Authors},
-  year   = {2027},
-  note   = {Anonymous manuscript}
-}</code></pre></div><span id="copy-status" role="status" aria-live="polite" class="copy-status"></span>
+  <div class="section-heading"><p class="eyebrow">08 / Citation</p><h2>Cite EtherWM.</h2>
+    <p class="paper-links"><a href="https://arxiv.org/abs/2612.26939" target="_blank" rel="noopener">arXiv 2612.26939 ↗</a><a href="assets/paper/paper.pdf" target="_blank" rel="noopener">Paper PDF ↗</a></p>
+  </div>
+  <div class="citation-card">
+    <div class="citation-toolbar">
+      <span>BibTeX</span>
+      <div class="citation-actions">
+        <a href="assets/paper/etherwm.bib" download="etherwm.bib">Download .bib</a>
+        <button id="copy-citation" class="soft-button" aria-label="Copy BibTeX"><svg><use href="#i-copy"/></svg><span>Copy</span></button>
+      </div>
+    </div>
+    <pre tabindex="0" aria-label="BibTeX for EtherWM"><code id="citation-code">@misc{nie2026etherwmlargevideomodels,
+  title         = {{EtherWM}: Large Video Models for Minute-Long Robot World Modeling},
+  author        = {Shiqin Nie and Junyu Wu and Youyi Kou and Xiang Liu and Brian Qiu and
+                   Yinchen Tian and Baohua Yin and Jiajun Liu and Jingheng Ma and
+                   Shiji Zhou and Guocai Yao and Zhiwei Yu and Pengwei Wang and
+                   Zeyu Zhang and Zhaoxin Fan and Mengdi Xu and Miao Liu and TieLin Shi and
+                   Sen Cui and Changshui Zhang},
+  year          = {2026},
+  eprint        = {2612.26939},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.RO},
+  url           = {https://arxiv.org/abs/2612.26939},
+}</code></pre>
+  </div>
+  <span id="copy-status" role="status" aria-live="polite" class="copy-status"></span>
 </section>
 <footer class="footer"><a href="#home" class="brand"><img class="ew-light" src="assets/etherwm.svg" alt="EtherWM"><img class="ew-dark" src="assets/etherwm-white.svg" alt="EtherWM"></a><a href="#home" class="back-top">Back to top ↑</a></footer>
 </main>

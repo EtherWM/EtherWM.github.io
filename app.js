@@ -5,13 +5,13 @@ const $=(s,root=document)=>root.querySelector(s), $$=(s,root=document)=>[...root
 const C=window.ETHER_CONTENT,F=window.ETHER_FRAMES,CURVES=window.ETHER_CURVES;
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const plotColors={long:{ours:'#6cb245',oscar:'#9a52dc'},droid:{ours:'#3ab177',ctrl:'#ae6fd3',oscar:'#e66769',mini:'#e8b52f'}};
 const colors={gt:'#899ca8',oscar:'#dc857e',ours:'#439fc6',ctrl:'#aa89ce',mini:'#c6a255',scene1:'#899ca8',scene2:'#aa89ce',exchange:'#439fc6',memory:'#cfaa70',motion:'#aa89ce',both:'#dc857e',source:'#aa89ce',scene:'#899ca8'};
 const icon=name=>`<svg aria-hidden="true"><use href="#i-${name}"/></svg>`;
 const time=t=>`${String(Math.floor(t/60)).padStart(2,'0')}:${String(Math.floor(t%60)).padStart(2,'0')}`;
 const nearest=(frames,t)=>frames.reduce((a,b)=>Math.abs(a.t-t)<=Math.abs(b.t-t)?a:b);
 let toastTimer;
 function toast(message){const el=$('#toast');el.textContent=message;el.classList.add('visible');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('visible'),3200);}
-function sample(data,t){if(!data?.length)return null;if(t<=data[0][0])return data[0][1];for(let i=1;i<data.length;i++)if(t<=data[i][0]){const a=data[i-1],b=data[i];return a[1]+(b[1]-a[1])*(t-a[0])/(b[0]-a[0]);}return data[data.length-1][1];}
 function setSound(button,muted,label){$('use',button).setAttribute('href',muted?'#i-muted':'#i-volume');button.setAttribute('aria-pressed',String(!muted));button.setAttribute('aria-label',`${muted?'Unmute':'Mute'} ${label}`);button.title=`${muted?'Unmute':'Mute'} ${label}`;}
 function setPlayback(button,paused,label){$('use',button).setAttribute('href',paused?'#i-play':'#i-pause');button.setAttribute('aria-label',`${paused?'Play':'Pause'} ${label}`);button.title=`${paused?'Play':'Pause'} ${label}`;button.setAttribute('aria-pressed',String(paused));}
 
@@ -23,21 +23,49 @@ $('.theme-toggle').addEventListener('click',()=>theme(document.documentElement.d
 // Resource popover: a quiet, local placeholder for every future public resource.
 const popover=$('#resource-popover');let resourceTrigger=null,resourceTimer;
 function closeResource(){clearTimeout(resourceTimer);popover.hidden=true;if(resourceTrigger)resourceTrigger.setAttribute('aria-expanded','false');resourceTrigger=null;}
-$$('[data-resource]').forEach(button=>{
+$$('button[data-resource]').forEach(button=>{
   if(C.resources[button.dataset.resource])$('.todo',button).hidden=true;
   button.addEventListener('click',()=>{
     const name=button.dataset.resource,url=C.resources[name];
     if(url){window.open(url,'_blank','noopener');return;}
     if(resourceTrigger===button){closeResource();return;}
-    closeResource();resourceTrigger=button;button.setAttribute('aria-expanded','true');$('#resource-popover-name').textContent=name==='Paper'?'arXiv Paper':name;popover.hidden=false;resourceTimer=setTimeout(closeResource,1000);
+    closeResource();resourceTrigger=button;button.setAttribute('aria-expanded','true');$('#resource-popover-name').textContent=name;popover.hidden=false;resourceTimer=setTimeout(closeResource,1000);
   });
 });
 document.addEventListener('click',e=>{if(!e.target.closest('.resource-links'))closeResource();});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeResource();});
 
 // Full-resolution figures.
-const dialog=$('#figure-dialog'),figNames={intro:'Figure 1 · EtherWM overview',method:'Figure 2 · Motion-guided flow correction','long-horizon':'110-second comparison',droid:'DROID comparison · Curves include illustrative adjustments',transfer:'Cross-action transfer',ablation:'AgiBot component ablations',wipe:'Figure 7 · Cross-episode action transfer'};
-$$('[data-figure]').forEach(button=>button.addEventListener('click',()=>{const key=button.dataset.figure;$('#figure-large').src=`assets/figures/${key}.webp`;$('#figure-large').alt=figNames[key];$('#figure-title').textContent=figNames[key];dialog.showModal();}));
+const dialog=$('#figure-dialog');
+const figNames={
+  authors:'Authors and affiliations · EtherWM',
+  intro:'Figure 1 · EtherWM overview',
+  method:'Figure 2 · Motion-guided flow correction with H1 and H2 memory',
+  'long-horizon':'Figure 3 · One example and 200 long episodes',
+  contact:'Figure 4 · Cup at 110 s and gripper at 60 s',
+  'transfer-strip':'Figure 5 · Transferred action at 70 s',
+  'single-rollout':'Figure 6 · PSNR and SSIM for the 110-second example',
+  droid:'Figure 7 · DROID comparison over 60 seconds',
+  oracle:'Figure 8 · WorldOracle single-view scores on AgiBot G2',
+  transfer:'Figure 9 · Matched scenes and transferred action over 70 seconds',
+  wipe:'Figure 10 · Cross-episode action transfer on DROID',
+  genie:'Figure 11 · AgiBot Genie G1',
+  ablation:'Figure 12 · AgiBot component ablations',
+  'ablation-strip':'Figure 13 · AgiBot details at 8 and 32 seconds',
+  franka:'Figure 14 · Franka'
+};
+document.addEventListener('click',e=>{
+  const button=e.target.closest('[data-figure]');
+  if(!button)return;
+  const key=button.dataset.figure, image=$('#figure-large');
+  image.src='assets/figures/'+key+'.webp';
+  image.alt=key==='authors'
+    ? $$('meta[name=citation_author]').map(m=>m.content).join(', ')+'. See the first page of the paper for affiliations.'
+    : figNames[key];
+  $('#figure-title').textContent=figNames[key];
+  dialog.showModal();
+  $('.dialog-scroll',dialog).scrollTo(0,0);
+});
 $('#close-figure').addEventListener('click',()=>dialog.close());dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close();});
 
 // Fixed-size teaser / Figure 1 tabs. The toolbar's three grid columns never move.
@@ -152,7 +180,7 @@ class Experiment{
       const narrow=matchMedia('(max-width:700px)'),orientation=()=>sidebar.setAttribute('aria-orientation',narrow.matches?'horizontal':'vertical');narrow.addEventListener('change',orientation);orientation();
     }
     for(const[id,label]of cfg.models){
-      const src=C.videos[key]?.[id],paperFrames=F[key]?.[id],frames=paperFrames||[{t:0,src:src.replace(/\.mp4$/,'.webp')}],el=document.createElement('div'),ours=['ours','exchange'].includes(id);el.className='video-card';el.dataset.model=id;el.style.setProperty('--model-color',colors[id]);
+      const src=C.videos[key]?.[id],paperFrames=F[key]?.[id],frames=paperFrames||[{t:0,src:src.replace(/\.mp4$/,'.webp')}],el=document.createElement('div'),ours=['ours','exchange'].includes(id);el.className='video-card';el.dataset.model=id;el.style.setProperty('--model-color',plotColors[key]?.[id]||colors[id]);
       el.innerHTML=`<div class="model-heading"><i class="model-dot"></i><span>${esc(label)}${ours?' <span class="ours-label">(Ours)</span>':''}</span></div><div class="frame-stage"><img src="${frames[0].src}" alt="${esc(label)} paper keyframe at 0 seconds" loading="lazy"><video muted playsinline preload="metadata" hidden aria-label="${esc(label)} rollout"></video><span class="still-label">0 s</span></div><input class="media-range" type="range" min="0" max="${this.duration}" value="0" step="0.1" aria-label="${esc(cfg.title)} ${esc(label)} timeline"><div class="frame-foot"><span>00:00</span><span>${time(this.duration)}</span></div>`;
       if(cfg.layout==='transfer'){const order=cfg.models.findIndex(m=>m[0]===id);if(order===1||order===2)el.insertAdjacentHTML('afterbegin',`<span class="transfer-operator" aria-hidden="true">${icon(order===1?'plus':'arrow')}</span>`);}
       if(cfg.variants?.includes(id)){el.id=`ablation-panel-${id}`;el.setAttribute('role','tabpanel');el.setAttribute('aria-labelledby',`ablation-tab-${id}`);el.hidden=id!==cfg.variants[0];}
@@ -165,7 +193,7 @@ class Experiment{
     $$('[data-time]',this.root).forEach(button=>button.addEventListener('click',()=>this.seek(+button.dataset.time)));
     $('.speed-select',this.root).addEventListener('change',e=>{this.speed=+e.target.value;this.cards.forEach(c=>this.updateVideo(c,false));});
     $('.group-mute',this.root).addEventListener('click',()=>{this.muted=!this.muted;this.cards.forEach(c=>c.video.muted=this.muted);setSound($('.group-mute',this.root),this.muted,cfg.title);});
-    if(cfg.charts){this.createCharts();this.sizeObserver=new ResizeObserver(entries=>this.root.style.setProperty('--comparison-height',`${Math.ceil(entries[0].contentRect.height)}px`));this.sizeObserver.observe($('.video-grid',this.root));}
+    if(cfg.charts)this.createCharts();
     if(cfg.variants){
       const tabs=$$('[data-variant]',this.root);
       tabs.forEach((button,i)=>{button.addEventListener('click',()=>this.selectVariant(button.dataset.variant));button.addEventListener('keydown',e=>{let next;if(['ArrowDown','ArrowRight'].includes(e.key))next=(i+1)%tabs.length;else if(['ArrowUp','ArrowLeft'].includes(e.key))next=(i+tabs.length-1)%tabs.length;else if(e.key==='Home')next=0;else if(e.key==='End')next=tabs.length-1;else return;e.preventDefault();this.selectVariant(tabs[next].dataset.variant);tabs[next].focus();});});
@@ -214,29 +242,32 @@ class Experiment{
   pause(user=false){if(user)this.userPaused=true;this.playing=false;this.holdStarted=0;cancelAnimationFrame(this.raf);this.cards.forEach(c=>c.video.pause());if(this.playButton)this.updatePlay();}
   render(){for(const c of this.activeCards()){c.range.value=this.t;c.clock.textContent=time(c.ready?this.t/this.duration*c.video.duration:this.t);if(!c.ready){const frame=nearest(c.frames,this.t);if(frame.src!==c.frameSrc){c.image.src=frame.src;c.frameSrc=frame.src;c.image.alt=`${c.label} paper keyframe at ${frame.t} seconds`;}c.badge.textContent=c.isPaper?`Paper · ${frame.paperT??frame.t} s`:'Still preview';}}this.mainRange.value=this.t;this.mainRange.style.setProperty('--progress',`${this.t/this.duration*100}%`);this.timeLabel.textContent=`${time(this.t)} / ${time(this.duration)}`;if(this.config.charts)this.renderCharts();}
   createCharts(){
-    this.chartHandles=[];const aside=$('.charts',this.root),data=CURVES[this.key];aside.classList.toggle('single-chart',(this.config.chartMetrics||[]).length===1);
-    for(const metric of (this.config.chartMetrics||['psnr','ssim'])){
-      const box=document.createElement('div');box.className='chart-box';aside.append(box);
-      const chart={box,metric,data:data[metric]};this.chartHandles.push(chart);
+    const aside=$('.charts',this.root),source=CURVES[this.key];
+    aside.classList.add('paper-plots');
+    this.chartHandles=['psnr','ssim'].map(metric=>{
+      const button=document.createElement('button');
+      button.className='paper-plot';
+      button.dataset.figure=source.key;
+      const image=document.createElement('img'),marker=document.createElement('i');
+      image.src='assets/figures/'+this.key+'-'+metric+'.webp';
+      image.alt=metric.toUpperCase()+' over time. Enlarge Figure '+source.figure;
+      marker.setAttribute('aria-hidden','true');
+      button.append(image,marker);
+      aside.append(button);
+      return {marker,bounds:source[metric]};
+    });
+    const label=document.createElement('button');
+    label.className='text-button';
+    label.dataset.figure=source.key;
+    label.textContent='View Figure '+source.figure+' ↗';
+    aside.append(label);
+  }
+  renderCharts(){
+    const progress=this.t/this.duration;
+    for(const {marker,bounds:[start,end]} of this.chartHandles){
+      marker.style.left=(start+(end-start)*progress)+'%';
     }
-    const legend=document.createElement('div');legend.className='chart-legend';
-    legend.innerHTML=this.config.models.filter(([id])=>this.chartHandles.some(chart=>Object.hasOwn(chart.data,id))).map(([id,label])=>`<span style="--model-color:${colors[id]}"><i></i>${esc(label)}${id==='ours'?' (Ours)':''}</span>`).join('');aside.append(legend);
-    // Plot in the container's real pixel coordinates. Text and circles never stretch.
-    this.plotObserver=new ResizeObserver(entries=>{
-      for(const entry of entries){const chart=this.chartHandles.find(c=>c.box===entry.target);if(entry.contentRect.width>0&&entry.contentRect.height>0)this.drawChart(chart,entry.contentRect.width,entry.contentRect.height);}
-      this.renderCharts();
-    });this.chartHandles.forEach(chart=>this.plotObserver.observe(chart.box));
   }
-  drawChart(chart,width,height){
-    const {metric,box,data}=chart,source=CURVES[this.key];
-    const W=Math.round(width),H=Math.round(height),L=39,R=W-13,T=33,B=Math.max(T+25,H-27);
-    const axes=source.axes?.[metric],min=axes?.min??(metric==='psnr'?10:.3),max=axes?.max??(metric==='psnr'?40:1),ticks=axes?.ticks??(metric==='psnr'?[10,25,40]:[.4,.7,1]);
-    const mapX=t=>L+(R-L)*t/this.duration,mapY=v=>B-(v-min)/(max-min)*(B-T),clip=`clip-${this.key}-${metric}`;
-    const sourceLabel=source.illustrative?'Illustrative':'Digitized';
-    box.innerHTML=`<svg class="plot" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet" role="img" aria-label="${esc(this.config.title)} ${metric.toUpperCase()} ${sourceLabel.toLowerCase()} curves"><title>${esc(source.provenance)}</title><defs><clipPath id="${clip}"><rect x="${L-1}" y="${T-4}" width="1" height="${B-T+8}"/></clipPath></defs><text class="plot-title" x="2" y="17">${esc(this.config.chartLabels?.[metric]||metric.toUpperCase()+' ↑')}</text><text class="plot-source" x="${R}" y="17" text-anchor="end">${sourceLabel}</text>${ticks.map(v=>`<line class="grid" x1="${L}" y1="${mapY(v)}" x2="${R}" y2="${mapY(v)}"/><text x="${L-9}" y="${mapY(v)+4}" text-anchor="end">${metric==='ssim'?v.toFixed(1):v}</text>`).join('')}${[0,this.duration/2,this.duration].map(t=>`<text x="${mapX(t)}" y="${H-5}" text-anchor="${t===0?'start':t===this.duration?'end':'middle'}">${t}s</text>`).join('')}<g clip-path="url(#${clip})">${Object.keys(data).map(id=>`<path class="curve" data-model="${id}" stroke="${colors[id]}" d="${data[id].map((p,i)=>`${i?'L':'M'}${mapX(p[0]).toFixed(2)},${mapY(p[1]).toFixed(2)}`).join(' ')}"/>`).join('')}</g><line class="cursor" x1="${L}" x2="${L}" y1="${T}" y2="${B}"/>${Object.keys(data).map(id=>`<circle data-model="${id}" r="3" stroke="none" fill="${colors[id]}"/>`).join('')}</svg>`;
-    Object.assign(chart,{clip:$('clipPath rect',box),cursor:$('.cursor',box),circles:$$('circle',box),mapX,mapY,L});
-  }
-  renderCharts(){for(const chart of this.chartHandles){if(!chart.clip)continue;const x=chart.mapX(this.t);chart.clip.setAttribute('width',Math.max(1,x-chart.L+2));chart.cursor.setAttribute('x1',x);chart.cursor.setAttribute('x2',x);chart.circles.forEach(dot=>{dot.setAttribute('cx',x);dot.setAttribute('cy',chart.mapY(sample(chart.data[dot.dataset.model],this.t)));});}}
 }
 // Paired everyday cases use separate, synchronized GT and EtherWM videos.
 // Their controls show actual export seconds.

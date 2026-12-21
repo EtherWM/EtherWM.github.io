@@ -10,7 +10,8 @@ const {ETHER_CONTENT:C,ETHER_FRAMES:F,ETHER_CURVES:curves}=ctx.window;
 let checked=0;const errors=[];
 function checkPath(relative){
   if(!relative||relative.startsWith('#'))return;
-  if(/^(https?:|data:|mailto:)/.test(relative)){errors.push('Remote dependency or link: '+relative);return;}
+  if(relative==='https://arxiv.org/abs/2612.26939')return;
+  if(/^(https?:|data:|mailto:)/.test(relative)){errors.push('Unexpected remote dependency or link: '+relative);return;}
   if(!fs.existsSync(path.join(root,relative.split('#')[0])))errors.push('Missing: '+relative);else checked++;
 }
 const html=fs.readFileSync(path.join(root,'index.html'),'utf8');
@@ -25,14 +26,15 @@ for(const [key,config] of Object.entries(C.experiments)){
     if(video&&config.charts&&config.alignment!=='progress')errors.push('Unverified video-to-curve timing needs a visible preview alignment label: '+key);
   }
   if(config.charts){
-    for(const metric of (config.chartMetrics||['psnr','ssim']))for(const [id,data] of Object.entries(curves[key][metric])){
-      if(!config.models.some(x=>x[0]===id))errors.push('Unknown curve model: '+id);
-      let previous=-1;
-      for(const [t,v] of data){if(t<previous||!Number.isFinite(v)||t>config.duration)errors.push('Curve timing/value: '+key);previous=t;}
+    for(const metric of ['psnr','ssim']){
+      const [left,right]=curves[key][metric];
+      if(!(0<=left&&left<right&&right<=100))errors.push('Invalid plot bounds: '+key);
+      checkPath('assets/figures/'+key+'-'+metric+'.webp');
     }
+    checkPath('assets/figures/'+curves[key].key+'.webp');
   }
+  if(config.alignment==='progress'&&!config.description?.includes('relative progress'))errors.push('Timing disclosure missing: '+key);
 }
-if(Object.keys(curves.transfer.psnr).join(',')!=='scene1,scene2')errors.push('Transfer PSNR must contain only the two original scene-action pairs.');
 checkPath(C.teaserVideo);
 if(C.heroClips.length!==2||C.heroClips.some(clip=>!clip.src))errors.push('Expected two playable hero videos with no placeholder slot.');
 for(const clip of C.heroClips){checkPath(clip.src);checkPath(clip.poster);if(!(clip.duration>0))errors.push('Missing hero preview duration: '+clip.id);}
@@ -58,6 +60,16 @@ const ours=C.benchmark.rows.find(x=>x[0]==='EtherWM');
 const wins=C.benchmark.headers.filter((_,i)=>ours[i+1]===Math.max(...C.benchmark.rows.map(x=>x[i+1]))).length;
 if(wins!==5)errors.push('WorldArena best-score count differs from five.');
 if(C.ablation.rows.length!==4)errors.push('Expected all four paper ablation rows.');
-if(!curves.droid.illustrative)errors.push('DROID illustrative source label must remain until measured logs replace it.');
+if(curves.droid.figure!==7||curves.long.figure!==6)errors.push('Unexpected source figure for PSNR and SSIM.');
+const paper='https://arxiv.org/abs/2612.26939';
+if(C.resources.Paper!==paper||!html.includes('data-resource="Paper" href="'+paper+'"'))errors.push('Incorrect paper link.');
+const bib=fs.readFileSync(path.join(root,'assets/paper/etherwm.bib'),'utf8').trim();
+const authors=bib.match(/author\s*=\s*\{([^}]+)\}/)?.[1].split(/\s+and\s+/)||[];
+const listed=[...html.matchAll(/name="citation_author" content="([^"]+)"/g)].map(m=>m[1]);
+if(authors.length!==20||authors.join('|')!==listed.join('|')||!bib.includes(paper)||!bib.match(/year\s*=\s*\{2026\}/))errors.push('Invalid citation metadata.');
+if(!/title\s*=\s*\{\{EtherWM\}: Large Video Models for Minute-Long Robot World Modeling\}/.test(bib)||!bib.includes('2612.26939'))errors.push('Expected the public title with protected EtherWM capitalization.');
+if(!html.includes('<code id="citation-code">'+bib+'</code>'))errors.push('Copy and download citations do not match.');
+for(const match of html.matchAll(/data-figure="([^"]+)"/g))checkPath('assets/figures/'+match[1]+'.webp');
+if(/Anonymous Authors|Anonymous manuscript|Action response<br>sensitivity|50 tasks, 500 episodes/.test(html+JSON.stringify(C)))errors.push('Outdated manuscript text.');
 if(errors.length){console.error(errors.join('\n'));process.exitCode=1;}
 else console.log(`PASS: ${checked} local references; ${Object.keys(C.experiments).length} experiment groups; four paired everyday cases; thirteen supplied sources; cropped H.264 assets; confirmed memory inference; GT transfer sources; chapter order; complete ablation table. No remote page dependencies.`);

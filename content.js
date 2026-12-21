@@ -1,6 +1,6 @@
 /* All paths are relative so the supplementary works directly over file://.
  * Fill video paths after adding MP4/WebM files. Empty paths make no network request.
- * Set resource URLs only for a later public release. See README.md.
+ * The arXiv button also has a native link in index.html. See README.md.
  */
 window.ETHER_CONTENT = {
   heroPlaybackRate: 8,
@@ -18,11 +18,11 @@ window.ETHER_CONTENT = {
     ablation: {gt:'assets/videos/ablation-gt.mp4',memory:'assets/videos/ablation-no-memory.mp4',motion:'assets/videos/ablation-no-motion.mp4',both:'assets/videos/ablation-no-motion-or-memory.mp4',ours:'assets/videos/ablation-etherwm.mp4'}
   },
   experiments: {
-    long: {duration:110, timestamps:[0,60,110], title:'110-second comparison', models:[['gt','Ground truth'],['oscar','OSCAR-2B'],['ours','EtherWM']], charts:true, alignment:'progress'},
-    droid: {duration:60, timestamps:[0,12,48,60], title:'DROID comparison', models:[['gt','Ground truth'],['ours','EtherWM'],['ctrl','Ctrl-World'],['oscar','OSCAR'],['mini','MiniWorld']], charts:true},
-    transfer: {duration:70,timestamps:[0,40,70],title:'Clothes folding · action transfer',layout:'transfer',models:[['scene2','Action source · GT'],['scene1','Scene source · GT'],['exchange','EtherWM']],alignment:'progress'},
-    wipe: {duration:60,timestamps:[0,24,60],title:'Table wiping · action transfer',alignment:'progress',layout:'transfer',models:[['source','Action source · GT'],['scene','Scene source · GT'],['ours','EtherWM'],['oscar','OSCAR'],['ctrl','Ctrl-World'],['mini','MiniWorld']]},
-    ablation: {duration:32, timestamps:[0,8,16,24,32], title:'AgiBot component comparison', layout:'ablation-switch', variants:['both','memory','motion'], models:[['gt','Ground truth'],['ours','EtherWM'],['both','Without both'],['memory','Without memory'],['motion','Without Motion Tower']],alignment:'progress'}
+    long: {duration:110, timestamps:[0,60,110], title:'110-second comparison',description:'Videos follow the same relative progress. The timeline follows Figure 6. Each clip shows its own elapsed time.', models:[['gt','Ground truth'],['oscar','OSCAR-2B'],['ours','EtherWM']], charts:true, alignment:'progress'},
+    droid: {duration:60, timestamps:[0,12,48,60], title:'DROID comparison',description:'Six keyframes per model from Figure 7. The marker follows the paper timeline.', models:[['gt','Ground truth'],['ours','EtherWM'],['ctrl','Ctrl-World'],['oscar','OSCAR'],['mini','MiniWorld']], charts:true},
+    transfer: {duration:70,timestamps:[0,40,70],title:'Clothes folding · action transfer',description:'The two source videos follow the 70-second sequence by relative progress. EtherWM shows seven paper keyframes.',layout:'transfer',models:[['scene2','Action source · GT'],['scene1','Scene source · GT'],['exchange','EtherWM']],alignment:'progress'},
+    wipe: {duration:60,timestamps:[0,24,60],title:'DROID · cross-episode action transfer',description:'Clips follow the 60-second sequence by relative progress. The scene reference uses six paper keyframes.',alignment:'progress',layout:'transfer',models:[['source','Action source · GT'],['scene','Scene source · GT'],['ours','EtherWM'],['oscar','OSCAR'],['ctrl','Ctrl-World'],['mini','MiniWorld']]},
+    ablation: {duration:32, timestamps:[0,8,16,24,32], title:'AgiBot component comparison',description:'The main timeline spans 32 paper seconds. Each clip follows the same relative progress at its own duration.', layout:'ablation-switch', variants:['both','memory','motion'], models:[['gt','Ground truth'],['ours','EtherWM'],['both','Without both'],['memory','Without memory'],['motion','Without Motion Tower']],alignment:'progress'}
   },
   // User-confirmed pair order: ground truth on the left, EtherWM on the right.
   galleries: {
@@ -42,7 +42,7 @@ window.ETHER_CONTENT = {
     rows:[['Ctrl-World',7.75,7.85,6.29],['MiniWorld',7.46,7.85,6.08],['OSCAR',6.60,7.08,5.29],['EtherWM',8.31,9.32,7.31]]
   },
   benchmark: {
-    headers:['Trajectory<br>accuracy','Action response<br>sensitivity','Instruction<br>following','Interaction<br>quality','Photometric<br>consistency','Depth<br>accuracy','Semantic<br>alignment'],
+    headers:['Trajectory<br>accuracy','Action<br>Following','Instruction<br>following','Interaction<br>quality','Photometric<br>consistency','Depth<br>accuracy','Semantic<br>alignment'],
     rows:[
       ['Genie Envisioner',6.79,1.09,20.28,20.52,20.06,86.63,85.44],
       ['Cosmos-Predict 2.5 (action)',29.45,1.33,58.40,55.00,35.28,88.62,88.79],
@@ -53,7 +53,7 @@ window.ETHER_CONTENT = {
     ]
   },
   ablation: {
-    headers:['PSNR ↑','PSNR<br>&lt; 30 s ↑','PSNR<br>≥ 30 s ↑','SSIM ↑','LPIPS ↓','Trajectory<br>accuracy ↑'],
+    headers:['PSNR ↑','PSNR<br>&lt; 30 s ↑','Late PSNR<br>after 30 s ↑','SSIM ↑','LPIPS ↓','Trajectory<br>accuracy ↑'],
     directions:[1,1,1,1,-1,1],
     rows:[['H3 + Action',18.21,20.56,15.37,0.52,0.31,45.02],['Without memory',19.85,21.79,17.95,0.69,0.16,74.89],['Without Motion Tower',20.51,22.33,18.76,0.73,0.19,50.21],['EtherWM',21.99,22.71,21.26,0.79,0.13,73.35]]
   }

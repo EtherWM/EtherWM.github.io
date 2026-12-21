@@ -29,7 +29,7 @@ jobs = [
     ('6.mp4', 'kitchen-etherwm', 'crop=480:324:480:0'),
     ('7.mp4', 'cup-gt', 'crop=768:512:0:0'),
     ('7.mp4', 'cup-etherwm', 'crop=768:512:768:0'),
-    # Figure 7 confirms EtherWM / Ctrl-World / MiniWorld in source 2.
+    # Figure 10 confirms EtherWM / Ctrl-World / MiniWorld in source 2.
     ('2.mp4', 'wipe-etherwm', 'crop=320:212:0:0'),
     ('2.mp4', 'wipe-ctrl', 'crop=320:212:320:0'),
     ('2.mp4', 'wipe-mini', 'crop=284:212:656:0'),

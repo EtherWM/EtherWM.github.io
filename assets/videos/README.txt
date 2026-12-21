@@ -14,7 +14,7 @@ kitchen-*                    6.mp4: left GT / right EtherWM
 window-*                     0.mp4: left GT / right EtherWM
 cloth-*                      1.mp4: left GT / right EtherWM
 cup-*                        7.mp4: left GT / right EtherWM
-wipe-etherwm / ctrl / mini    2.mp4: left / middle / right; Figure 7 match
+wipe-etherwm / ctrl / mini    2.mp4: left / middle / right; Figure 10 match
 wipe-oscar                   Generalization2_wipe.mp4: second column
 ablation-gt / etherwm         ablation_ours.mp4: left / right
 ablation-no-motion           ablation_no_motion_tower.mp4: right
@@ -30,8 +30,8 @@ counterfactual Scene 1 prediction. Scene 1 GT remains paper keyframes.
 Folding transfer Ours likewise remains paper keyframes pending its video.
 Dataset identity of the four extra everyday scenes is not yet confirmed.
 
-Full teaser (separate from the cropped comparison clips above):
-etherwm-teaser.mp4: exact copy of EtherWM_teaser_v3/EtherWM_v3_full_with_intro.mp4.
-143.4 seconds; 1920x1080; 30 fps; H.264 with the original AAC stereo audio.
-No re-encoding. Fast-start metadata retained. Overview defaults to muted, 1x.
-etherwm-teaser.webp: poster extracted at 1 second.
+Full teaser
+etherwm-teaser.mp4 runs 173 seconds at 1920 × 1080 and 25 fps.
+H.264 video includes an attached cover and an AAC stereo soundtrack.
+Click the poster to play with sound at 1×. The WebP poster is the cover at 10.8 seconds.
+Opening piano by Kimiko Ishizaka, Bach Prelude in C major, BWV 846 (CC0).
